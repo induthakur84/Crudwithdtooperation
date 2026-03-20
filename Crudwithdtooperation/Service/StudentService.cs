@@ -1,33 +1,80 @@
-﻿using Crudwithdtooperation.DTO;
+﻿using AutoMapper;
+using Crudwithdtooperation.DTO;
+using Crudwithdtooperation.Model;
 using Crudwithdtooperation.Service.IService;
+using Microsoft.EntityFrameworkCore;
 
 namespace Crudwithdtooperation.Service
 {
     public class StudentService : IStudentService
     {
-        public Task<StudentCreateDto> Create(StudentReadDto student)
+
+        private readonly ApplicationDbContext _context;
+        private readonly IMapper _mapper;
+
+
+        public StudentService(ApplicationDbContext context, IMapper mapper)
         {
-            throw new NotImplementedException();
+            _context = context;
+            _mapper = mapper;
         }
 
-        public Task<bool> Delete(int id)
+        //StudentCreateDto this is our request that we get from the swagger ui
+
+        //StudentReadDto response we can get adding new student
+
+
+        public async Task<StudentReadDto> Create(StudentCreateDto studentCreateDto)
         {
-            throw new NotImplementedException();
+            var student = _mapper.Map<Student>(studentCreateDto);
+            await _context.Students.AddAsync(student);
+            await _context.SaveChangesAsync();
+            return _mapper.Map<StudentReadDto>(student);
         }
 
-        public Task<IEnumerable<StudentReadDto>> Get(int id)
+        public async Task<bool> Delete(int id)
         {
-            throw new NotImplementedException();
+            var student= await _context.Students.FindAsync(id);
+            //ProductDescription
+
+            //productDescription
+
+            if (student == null)
+            {
+                return false;
+
+            }
+             _context.Students.Remove(student);
+            await _context.SaveChangesAsync();
+            return true;
         }
 
-        public Task<IEnumerable<StudentReadDto>> GetAll()
+        //Encapsulation means wrapping data and method together signle unit.
+
+
+        //here we can all the business logic
+
+        public async Task<StudentReadDto> GetById(int id)
         {
-            throw new NotImplementedException();
+            var student = await _context.Students.FindAsync(id);
+            if (student == null)
+            {
+                return null;
+            }
+            return _mapper.Map<StudentReadDto>(student);
         }
 
-        public Task<StudentUpdateDto> Update(int id, StudentUpdateDto student)
+        public async Task<IEnumerable<StudentReadDto>> GetAll()
         {
-            throw new NotImplementedException();
+            var students = await _context.Students.ToListAsync();
+            return _mapper.Map<IEnumerable<StudentReadDto>>(students);
+
+        }
+
+        public async Task<StudentReadDto> Update(int id, StudentUpdateDto studentUpdateDto)
+        {
+            var student = await _context.Students.FindAsync(id);
+
         }
     }
 }

@@ -6,9 +6,9 @@ namespace Crudwithdtooperation.Service.IService
     {
 
         Task<IEnumerable<StudentReadDto>> GetAll();
-        Task<IEnumerable<StudentReadDto>> Get(int id);
-        Task<StudentCreateDto> Create(StudentReadDto student);
-        Task<StudentUpdateDto> Update(int id, StudentUpdateDto student);
+        Task<StudentReadDto> GetById(int id);
+        Task<StudentReadDto> Create(StudentCreateDto studentCreateDto);
+        Task<StudentReadDto> Update(int id, StudentUpdateDto studentUpdateDto);
         Task<bool> Delete(int id);
     }
 }

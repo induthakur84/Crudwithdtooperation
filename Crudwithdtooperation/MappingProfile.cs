@@ -21,7 +21,12 @@ namespace Crudwithdtooperation
 
            // CreateMap<Student, StudentReadDto>().ReverseMap();
 
-            CreateMap<Student, StudentReadDto>();
+            CreateMap<Student, StudentReadDto>()
+                 .ForMember(dest => dest.StudentName,
+                           opt => opt.MapFrom(src => src.Name))
+                   .ForMember(dest => dest.StudentEmail,
+                           opt => opt.MapFrom(src => src.Email))
+ ;
 
 
             ///Create Student
