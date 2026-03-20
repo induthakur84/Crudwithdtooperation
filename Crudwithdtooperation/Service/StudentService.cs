@@ -6,6 +6,8 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Crudwithdtooperation.Service
 {
+
+    // here we can implement encapsulation
     public class StudentService : IStudentService
     {
 
@@ -74,7 +76,14 @@ namespace Crudwithdtooperation.Service
         public async Task<StudentReadDto> Update(int id, StudentUpdateDto studentUpdateDto)
         {
             var student = await _context.Students.FindAsync(id);
-
+            if (student == null)
+            {
+                return null;
+            }
+            _mapper.Map(studentUpdateDto, student);
+            _context.Students.Update(student);
+            await _context.SaveChangesAsync();
+           return _mapper.Map<StudentReadDto>(student);
         }
     }
 }
